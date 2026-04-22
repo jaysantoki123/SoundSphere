@@ -1,0 +1,310 @@
+.form-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.form-card-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.form-card-header h5 {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.form-card-body {
+    padding: 1.5rem;
+}
+
+/* Profile Upload */
+.profile-upload-area {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+}
+
+.profile-preview {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: rgba(255, 122, 24, 0.1);
+    border: 3px solid rgba(255, 122, 24, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    color: #ff7a18;
+    overflow: hidden;
+}
+
+.profile-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.setting-item-compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-item-compact:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.setting-item-compact label {
+    color: white;
+    font-size: 14px;
+    margin: 0;
+}
+
+.btn-upload-profile {
+    background: rgba(255, 122, 24, 0.15);
+    border: 1px solid rgba(255, 122, 24, 0.3);
+    color: #ff7a18;
+    padding: 0.625rem 1.5rem;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-upload-profile:hover {
+    background: rgba(255, 122, 24, 0.25);
+}
+
+/* Form Inputs */
+.form-label {
+    color: #aaa;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.custom-input {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.custom-input:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #ff7a18;
+    color: white;
+    box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.1);
+}
+
+.custom-input::placeholder {
+    color: #666;
+}
+
+.custom-input option {
+    background: #1a1a1a;
+    color: white;
+}
+
+/* Password Input */
+.password-input-wrapper {
+    position: relative;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #888;
+    cursor: pointer;
+    padding: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: #ff7a18;
+}
+
+/* Plan Options */
+.plan-option {
+    margin-bottom: 1rem;
+}
+
+.plan-option:last-child {
+    margin-bottom: 0;
+}
+
+.plan-option input[type="radio"] {
+    display: none;
+}
+
+.plan-option label {
+    display: block;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.plan-option input[type="radio"]:checked+label {
+    border-color: #ff7a18;
+    background: rgba(255, 122, 24, 0.1);
+}
+
+.plan-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.plan-name {
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.plan-price {
+    color: #ff7a18;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.plan-features li {
+    color: #aaa;
+    font-size: 13px;
+    padding: 0.25rem 0;
+}
+
+.plan-features li i {
+    color: #22C55E;
+    margin-right: 0.5rem;
+    font-size: 11px;
+}
+
+/* Settings */
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.setting-item:first-child {
+    padding-top: 0;
+}
+
+.setting-info label {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.setting-info small {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+.form-check-input {
+    width: 48px;
+    height: 24px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: #ff7a18;
+}
+
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 122, 24, 0.2);
+}
+
+/* Permission List */
+.permission-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.permission-list li {
+    color: #aaa;
+    font-size: 13px;
+    padding: 0.25rem 0;
+}
+
+.permission-list li i {
+    margin-right: 0.5rem;
+    font-size: 11px;
+}
+
+/* Buttons */
+.btn-secondary-custom {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary-custom:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.btn-primary-custom {
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 122, 24, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-upload-area {
+        flex-direction: column;
+        text-align: center;
+    }
+}

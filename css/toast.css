@@ -1,0 +1,270 @@
+/* ===================================
+   COSMIC TOAST NOTIFICATIONS
+   Custom toast system for MusicStream
+   =================================== */
+
+/* Toast Container */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 99999;
+    pointer-events: none;
+}
+
+/* Individual Toast */
+.cosmic-toast {
+    position: relative;
+    min-width: 320px;
+    max-width: 400px;
+    margin-bottom: 15px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+    opacity: 0;
+    transform: translateX(400px);
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Toast Show Animation */
+.cosmic-toast.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Toast Hide Animation */
+.cosmic-toast.hide {
+    opacity: 0;
+    transform: translateX(400px) scale(0.8);
+}
+
+/* Toast Content */
+.toast-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Toast Icon */
+.toast-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-top: 2px;
+}
+
+/* Toast Text */
+.toast-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.toast-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.toast-message {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Close Button */
+.toast-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 6px;
+    color: #94a3b8;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    opacity: 0.7;
+}
+
+.toast-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    opacity: 1;
+    color: #ffffff;
+}
+
+/* Progress Bar */
+.toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 0 0 12px 12px;
+    transition: width linear;
+}
+
+/* ===================================
+   TOAST TYPES
+   =================================== */
+
+/* Success Toast */
+.cosmic-toast.success {
+    border-left: 3px solid #22c55e;
+}
+
+.cosmic-toast.success .toast-icon {
+    color: #22c55e;
+}
+
+.cosmic-toast.success .toast-progress {
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+}
+
+/* Error Toast */
+.cosmic-toast.error {
+    border-left: 3px solid #ef4444;
+}
+
+.cosmic-toast.error .toast-icon {
+    color: #ef4444;
+}
+
+.cosmic-toast.error .toast-progress {
+    background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+/* Warning Toast */
+.cosmic-toast.warning {
+    border-left: 3px solid #f59e0b;
+}
+
+.cosmic-toast.warning .toast-icon {
+    color: #f59e0b;
+}
+
+.cosmic-toast.warning .toast-progress {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+/* Info Toast */
+.cosmic-toast.info {
+    border-left: 3px solid #3b82f6;
+}
+
+.cosmic-toast.info .toast-icon {
+    color: #3b82f6;
+}
+
+.cosmic-toast.info .toast-progress {
+    background: linear-gradient(90deg, #3b82f6, #60a5fa);
+}
+
+/* Primary Toast (Orange) */
+.cosmic-toast.primary {
+    border-left: 3px solid #ff7a18;
+}
+
+.cosmic-toast.primary .toast-icon {
+    color: #ff7a18;
+}
+
+.cosmic-toast.primary .toast-progress {
+    background: linear-gradient(90deg, #ff7a18, #ffb347);
+}
+
+/* ===================================
+   RESPONSIVE
+   =================================== */
+
+@media (max-width: 576px) {
+    .toast-container {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+    
+    .cosmic-toast {
+        min-width: auto;
+        max-width: 100%;
+    }
+}
+
+/* ===================================
+   MULTIPLE TOAST STACKING
+   =================================== */
+
+.cosmic-toast:nth-child(2) {
+    margin-top: -5px;
+    opacity: 0.95;
+    transform: scale(0.98) translateY(10px);
+}
+
+.cosmic-toast:nth-child(3) {
+    margin-top: -5px;
+    opacity: 0.9;
+    transform: scale(0.96) translateY(20px);
+}
+
+.cosmic-toast.show:nth-child(2),
+.cosmic-toast.show:nth-child(3) {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+}
+
+/* ===================================
+   HOVER EFFECTS
+   =================================== */
+
+.cosmic-toast:hover {
+    transform: translateX(-5px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.cosmic-toast:hover .toast-progress {
+    animation-play-state: paused;
+}
+
+/* ===================================
+   DARK MODE OVERRIDE (if needed)
+   =================================== */
+
+[data-theme="light"] .cosmic-toast {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+[data-theme="light"] .cosmic-toast .toast-title {
+    color: #1f2937;
+}
+
+[data-theme="light"] .cosmic-toast .toast-message {
+    color: #6b7280;
+}
+
+[data-theme="light"] .toast-close {
+    background: rgba(0, 0, 0, 0.05);
+    color: #6b7280;
+}
+
+[data-theme="light"] .toast-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #1f2937;
+}

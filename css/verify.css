@@ -1,0 +1,111 @@
+
+/* Verification Container */
+.verify-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Verification Card */
+.verify-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    color: white;
+}
+
+/* Status Icons */
+.status-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 2rem;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.status-icon.loading {
+    background: rgba(255, 122, 24, 0.1);
+    color: #ff7a18;
+    animation: pulse 2s infinite;
+}
+
+.status-icon.success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    transform: scale(1.1);
+}
+
+.status-icon.error {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.verify-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.verify-message {
+    color: #94a3b8;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+/* Action Button */
+.btn-verify-action {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #ff7a18, #ffb347);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.btn-verify-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(255, 122, 24, 0.4);
+}
+
+.btn-verify-action.visible {
+    display: flex;
+}
+
+/* Spinner for Loading State */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(255, 122, 24, 0.1);
+    border-left-color: #ff7a18;
+    border-radius: 50%;
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
