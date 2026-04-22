@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+    <div id="g_id_onload" data-client_id="602850848367-tssnldslujlhkkei23iedefmp6pjvstk.apps.googleusercontent.com"
+        data-callback="handleGoogleLogin">
+    </div>
+
+
+    <div class="g_id_signin"></div>
+    <script>
+        function handleGoogleLogin(response) {
+            fetch('http://localhost:3000/google-login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ tokenId: response.credential })
+            })
+                .then(res => res.json())
+                .then(data => {
+                    console.log('Login successful:', data);
+                })
+                .catch(err => {
+                    console.error('Login failed:', err);
+                });
+        }
+    </script>
+</body>
+
+</html>

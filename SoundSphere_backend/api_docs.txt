@@ -1,0 +1,287 @@
+Music Streaming Platform API  
+Page 1 of 18 Music Streaming Platform  
+REST API Documentation  
+Version 1.0  
+March 11, 2026  
+Complete API reference for developers   Base URL: https://api.musicstream.com  
+  
+Music Streaming Platform API  
+Page 2 of 18 Table of Contents  
+ 
+1. Authentication & Authorization  (9 endpoints)  
+2. User Management  (12 endpoints)  
+3. Song Management  (14 endpoints)  
+4. Album Management  (9 endpoints)  
+5. Playlist Management  (14 endpoints)  
+6. Artist Management  (13 endpoints)  
+7. Search & Discovery  (9 endpoints)  
+8. Genre & Category  (6 endpoints)  
+9. Comments & Reviews  (10 endpoints)  
+10. Sub scription & Payments  (9 endpoints)  
+11. Notifications  (6 endpoints)  
+12. Admin APIs  (11 endpoints)  
+13. Analytics & Stats  (6 endpoints)  
+14. File Upload  (5 endpoints)  
+  
+Music Streaming Platform API  
+Page 3 of 18 Overview  
+ 
+This document provides comprehensive documentation for the Music Streaming Platform REST 
+API. The API allows developers to integrate music streaming functionality into their applications.  
+Base URL  
+https://api.musicstream.com  
+Authentication  
+Most API endpoin ts require authentication using Bearer tokens. Include the token in the 
+Authorization header:  
+Authorization: Bearer YOUR_ACCESS_TOKEN  
+Response Format  
+All responses are in JSON format. Successful responses return a 200 -series status code. Error 
+responses include an error message and appropriate HTTP status code.  
+Rate Limiting  
+API requests are rate -limited to 100 requests per minute per user. Rate limit i nformation is 
+included in response headers:  
+X-RateLimit -Limit: 100 X -RateLimit -Remaining: 95 X -RateLimit -Reset: 
+1640995200  
+  
+Music Streaming Platform API  
+Page 4 of 18 1. Authentication & Authorization  
+Total Endpoints: 9  
+Method  Endpoint  Description  Auth 
+POST  /api/auth/register  Register new user account  None 
+POST  /api/auth/login  User login  None 
+POST  /api/auth/logout  User logout  Required  
+POST  /api/auth/refresh -token  Refresh authentication 
+token Required  
+POST  /api/auth/forgot -password  Request password reset  None 
+POST  /api/auth/reset -password  Reset password with token  Required  
+POST  /api/auth/verify -email  Verify email address  Required  
+POST  /api/auth/resend -verification  Resend verification email  None 
+GET /api/auth/me  Get current user info  Required  
+ 
+  
+Music Streaming Platform API  
+Page 5 of 18 2. User Management  
+Total Endpoints: 12  
+Method  Endpoint  Description  Auth 
+GET /api/users/:id  Get user profile  Required  
+PUT /api/users/:id  Update user profile  Required  
+DELETE  /api/users/:id  Delete user account  Required  
+GET /api/users/:id/playlists  Get user's playlists  Required  
+GET /api/users/:id/liked -songs  Get user's liked songs  Required  
+GET /api/users/:id/following  Get users/artists user 
+follows  Required  
+GET /api/users/:id/followers  Get user's followers  Required  
+POST  /api/users/:id/follow  Follow a user/artist  Required  
+DELETE  /api/users/:id/follow  Unfollow a user/artist  Required  
+GET /api/users/:id/history  Get listening history  Required  
+PUT /api/users/:id/preferences  Update user preferences  Required  
+POST  /api/users/:id/avatar  Upload profile picture  Required  
+ 
+  
+Music Streaming Platform API  
+Page 6 of 18 3. Song Management  
+Total Endpoints: 14  
+Method  Endpoint  Description  Auth 
+GET /api/songs  Get all songs (paginated)  None 
+GET /api/songs/:id  Get single song details  None 
+POST  /api/songs  Upload new song  Required  
+PUT /api/songs/:id  Update song details  Required  
+DELETE  /api/songs/:id  Delete song  Required  
+GET /api/songs/:id/stream  Stream song audio  Required  
+POST  /api/songs/:id/like  Like a song  Required  
+DELETE  /api/songs/:id/like  Unlike a song  Required  
+POST  /api/songs/:id/play  Record song play  Required  
+GET /api/songs/:id/analytics  Get song analytics  Required  
+GET /api/songs/search  Search songs  None 
+GET /api/songs/trending  Get trending songs  None 
+GET /api/songs/featured  Get featured songs  None 
+POST  /api/songs/:id/download  Download song  Required  
+ 
+  
+Music Streaming Platform API  
+Page 7 of 18 4. Album Management  
+Total Endpoints: 9  
+Method  Endpoint  Description  Auth 
+GET /api/albums  Get all albums (paginated)  None 
+GET /api/albums/:id  Get album details  None 
+POST  /api/albums  Create new album  Required  
+PUT /api/albums/:id  Update album details  Required  
+DELETE  /api/albums/:id  Delete album  Required  
+GET /api/albums/:id/songs  Get album songs  None 
+POST  /api/albums/:id/like  Like an album  Required  
+DELETE  /api/albums/:id/like  Unlike an album  Required  
+POST  /api/albums/:id/cover  Upload album cover  Required  
+ 
+  
+Music Streaming Platform API  
+Page 8 of 18 5. Playlist Management  
+Total Endpoints: 14  
+Method  Endpoint  Description  Auth 
+GET /api/playlists  Get all playlists 
+(paginated)  None 
+GET /api/playlists/:id  Get playlist details  None 
+POST  /api/playlists  Create new playlist  Required  
+PUT /api/playlists/:id  Update playlist details  Required  
+DELETE  /api/playlists/:id  Delete playlist  Required  
+POST  /api/playlists/:id/songs  Add song to playlist  Required  
+DELETE  /api/playlists/:id/songs/:songId  Remove song from playlist  Required  
+PUT /api/playlists/:id/reorder  Reorder playlist songs  Required  
+POST  /api/playlists/:id/like  Like a playlist  Required  
+DELETE  /api/playlists/:id/like  Unlike a playlist  Required  
+POST  /api/playlists/:id/follow  Follow a playlist  Required  
+DELETE  /api/playlists/:id/follow  Unfollow a playlist  Required  
+POST  /api/playlists/:id/cover  Upload playlist cover  Required  
+GET /api/playlists/featured  Get featured playlists  None 
+ 
+  
+Music Streaming Platform API  
+Page 9 of 18 6. Artist Management  
+Total Endpoints: 13  
+Method  Endpoint  Description  Auth 
+GET /api/artists  Get all artists (paginated)  None 
+GET /api/artists/:id  Get artist profile  None 
+PUT /api/artists/:id  Update artist profile  Required  
+GET /api/artists/:id/songs  Get artist's songs  None 
+GET /api/artists/:id/albums  Get artist's albums  None 
+GET /api/artists/:id/followers  Get artist followers  None 
+POST  /api/artists/:id/follow  Follow an artist  Required  
+DELETE  /api/artists/:id/follow  Unfollow an artist  Required  
+GET /api/artists/:id/analytics  Get artist analytics  Required  
+GET /api/artists/:id/earnings  Get artist earnings  Required  
+POST  /api/artists/:id/withdraw  Request withdrawal  Required  
+POST  /api/artists/:id/avatar  Upload artist profile image  Required  
+POST  /api/artists/:id/cover  Upload artist cover image  Required  
+ 
+  
+Music Streaming Platform API  
+Page 10 of 18 7. Search & Discovery  
+Total Endpoints: 9  
+Method  Endpoint  Description  Auth 
+GET /api/search  Global search (songs, 
+albums, artists, playlists)  None 
+GET /api/search/songs  Search songs only  None 
+GET /api/search/albums  Search albums only  None 
+GET /api/search/artists  Search artists only  None 
+GET /api/search/playlists  Search playlists only  None 
+GET /api/search/suggestions  Get search suggestions  None 
+GET /api/discover/recommended  Get personalized 
+recommendations  Required  
+GET /api/discover/new -releases  Get new releases  None 
+GET /api/discover/trending  Get trending content  None 
+ 
+  
+Music Streaming Platform API  
+Page 11 of 18 8. Genre & Category  
+Total Endpoints: 6  
+Method  Endpoint  Description  Auth 
+GET /api/genres  Get all genres  None 
+GET /api/genres/:id  Get genre details  None 
+GET /api/genres/:id/songs  Get songs by genre  None 
+GET /api/genres/:id/albums  Get albums by genre  None 
+GET /api/genres/:id/artists  Get artists by genre  None 
+GET /api/categories  Get all categories  None 
+ 
+  
+Music Streaming Platform API  
+Page 12 of 18 9. Comments & Reviews  
+Total Endpoints: 10  
+Method  Endpoint  Description  Auth 
+GET /api/songs/:id/comments  Get song comments  None 
+POST  /api/songs/:id/comments  Add comment to song  Required  
+PUT /api/comments/:id  Update comment  Required  
+DELETE  /api/comments/:id  Delete comment  Required  
+POST  /api/comments/:id/like  Like a comment  Required  
+POST  /api/comments/:id/reply  Reply to comment  Required  
+GET /api/songs/:id/reviews  Get song reviews  None 
+POST  /api/songs/:id/reviews  Add review to song  Required  
+PUT /api/reviews/:id  Update review  Required  
+DELETE  /api/reviews/:id  Delete review  Required  
+ 
+  
+Music Streaming Platform API  
+Page 13 of 18 10. Subscription & Payments  
+Total Endpoints: 9  
+Method  Endpoint  Description  Auth 
+GET /api/subscriptions/plans  Get available plans  None 
+POST  /api/subscriptions/subscribe  Subscribe to plan  Required  
+PUT /api/subscriptions/update  Update subscription  Required  
+POST  /api/subscriptions/cancel  Cancel subscription  Required  
+GET /api/subscriptions/status  Get subscription status  Required  
+GET /api/payments/history  Get payment history  Required  
+POST  /api/payments/purchase -song Purchase single song  Required  
+POST  /api/payments/purchase -album  Purchase album  Required  
+GET /api/payments/invoices  Get invoices  Required  
+ 
+  
+Music Streaming Platform API  
+Page 14 of 18 11. Notifications  
+Total Endpoints: 6  
+Method  Endpoint  Description  Auth 
+GET /api/notifications  Get user notifications  Required  
+GET /api/notifications/:id  Get single notification  Required  
+PUT /api/notifications/:id/read  Mark notification as read  Required  
+PUT /api/notifications/read -all Mark all as read  Required  
+DELETE  /api/notifications/:id  Delete notification  Required  
+GET /api/notifications/unread -count  Get unread count  Required  
+ 
+  
+Music Streaming Platform API  
+Page 15 of 18 12. Admin APIs  
+Total Endpoints: 11  
+Method  Endpoint  Description  Auth 
+GET /api/admin/users  Get all users (admin)  Required  
+PUT /api/admin/users/:id/status  Update user status  Required  
+DELETE  /api/admin/users/:id  Delete user  Required  
+GET /api/admin/songs  Get all songs (admin)  Required  
+PUT /api/admin/songs/:id/status  Approve/reject song  Required  
+DELETE  /api/admin/songs/:id  Delete song  Required  
+GET /api/admin/reports  Get content reports  Required  
+PUT /api/admin/reports/:id  Update report status  Required  
+GET /api/admin/analytics  Get platform analytics  Required  
+GET /api/admin/revenue  Get revenue reports  Required  
+PUT /api/admin/settings  Update site settings  Required  
+ 
+  
+Music Streaming Platform API  
+Page 16 of 18 13. Analytics & Stats  
+Total Endpoints: 6  
+Method  Endpoint  Description  Auth 
+GET /api/analytics/dashboard  Get dashboard stats  Required  
+GET /api/analytics/songs/:id  Get song analytics  Required  
+GET /api/analytics/albums/:id  Get album analytics  Required  
+GET /api/analytics/listening -history  Get listening stats  Required  
+GET /api/analytics/top -songs  Get user's top songs  Required  
+GET /api/analytics/top -artists  Get user's top artists  Required  
+ 
+  
+Music Streaming Platform API  
+Page 17 of 18 14. File Upload  
+Total Endpoints: 5  
+Method  Endpoint  Description  Auth 
+POST  /api/upload/song  Upload song audio file  Required  
+POST  /api/upload/cover  Upload cover image  Required  
+POST  /api/upload/avatar  Upload profile picture  Required  
+GET /api/upload/progress/:uploadId  Check upload progress  Required  
+DELETE  /api/upload/cancel/:uploadId  Cancel upload  Required  
+ 
+  
+Music Streaming Platform API  
+Page 18 of 18 API Summary  
+ 
+Category  Endpoints  
+1. Authentication & Authorization  9 
+2. User Management  12 
+3. Song Management  14 
+4. Album Management  9 
+5. Playlist Management  14 
+6. Artist Management  13 
+7. Search & Discovery  9 
+8. Genre & Category  6 
+9. Comments & Reviews  10 
+10. Subscription & Payments  9 
+11. Notifications  6 
+12. Admin APIs  11 
+13. Analytics & Stats  6 
+14. File Upload  5 
+TOTAL ENDPOINTS  133 
+ 
